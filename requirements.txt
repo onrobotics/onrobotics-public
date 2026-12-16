@@ -1,0 +1,23 @@
+# Python packages for the student client and the simulator (Python 3.13)
+# Install with: pip install -r requirements.txt
+
+# arm.py
+requests==2.34.2
+numpy==2.5.5
+opencv-python==5.1.0.95
+
+# sim_server.py
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+
+# vendor/i2rt (simulator model and kinematics)
+mujoco==4.0.1
+mink==1.4.0
+scipy==1.18.1
+daqp==0.11.2
+quadprog==0.1.14
+python-can==4.6.1
+crcmod-plus==2.3.6
+PyYAML==6.0.4
+tyro==1.0.17
