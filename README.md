@@ -9,6 +9,7 @@ These are the files you need for the ON Robotics course: the Python library you 
 | `requirements.txt` | The Python packages the course needs |
 | `arm_checks.py`, `robot_constants.py` | The safety checks and the arm's measurements |
 | `vendor/` | A copy of the i2rt library, which the simulator uses to calculate the arm's position |
+| `examples/` | Images from ON Robotics' remote lab: the week 6 example images, and the labeled dataset for week 7 |
 
 Don't change these files. Save your own programs in this folder, so Python can find `arm.py`.
 
