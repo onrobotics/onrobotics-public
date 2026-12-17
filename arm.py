@@ -53,6 +53,9 @@ def get_joints():
     if not url: # true for an empty string and false for a non-empty one
         raise ArmError("call connect() first")
     r = requests.get(url + "/joints", timeout=5)
+    if r.status_code == 503:
+        detail=r.json()["detail"]
+        raise ArmError(detail)
     if r.status_code != 200:
         raise ArmError(f"arm error: {r.status_code}")
     return r.json()["joints"]
@@ -68,6 +71,9 @@ def set_joints(joints):
         detail=r.json()["detail"]
         if isinstance(detail,list):
             raise ArmError(detail[0]["msg"])
+        raise ArmError(detail)
+    if r.status_code == 503:
+        detail=r.json()["detail"]
         raise ArmError(detail)
     if r.status_code != 200:
         raise ArmError(f"something unexpected happened: {r.status_code}")
