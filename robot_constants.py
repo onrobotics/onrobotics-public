@@ -46,6 +46,7 @@ TRACKING_ERROR_RAD = 0.004 # Measured 2026-10: commanded 10°, arm consistently 
 
 # These are lower bounds for: 
 GRASP_Z = 0.015       # how low the gripper will go on the z-axis
+FLOOR_TOLERANCE = 0.0005 # 0.5 mm, so a position solved for exactly the floor isn't rejected for a rounding error
 GRIPPER_GRASP = 0.1    # how much the gripper will close on a scale from 0 (closed) - 1 (open)
 RELEASE_Z = 0.02 # the height the arm moves at when it plans on releasing the cube
 

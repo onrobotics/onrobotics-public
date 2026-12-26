@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from i2rt.robots.utils import ArmType, GripperType, combine_arm_and_gripper_xml
 from i2rt.robots.kinematics import Kinematics
-from robot_constants import SCAN_JOINTS, JOINT_SPEED, MIN_DURATION, GRASP_Z, PICK_X_MIN, PICK_X_MAX, PICK_Y_MIN, PICK_Y_MAX
+from robot_constants import SCAN_JOINTS, JOINT_SPEED, MIN_DURATION, GRASP_Z, FLOOR_TOLERANCE, PICK_X_MIN, PICK_X_MAX, PICK_Y_MIN, PICK_Y_MAX
 from arm_checks import check_joint_limits, lowest_gripper_z, solve_pose
 
 #  cd ~/Desktop/Python/ONRobotics/client && ~/Desktop/Python/simenv/bin/uvicorn sim_server:app --port 8001
@@ -63,7 +63,7 @@ def write_joint(command: JointCommand):
             raise HTTPException(422, detail=result)
         current = left_arm.get_joints()
         lowest = lowest_gripper_z(i2rt_solver, current, command.joints)
-        if lowest < GRASP_Z:
+        if lowest < GRASP_Z - FLOOR_TOLERANCE:
             raise HTTPException(422, detail=f"gripper would reach z = {lowest:.3f} m, below the {GRASP_Z} m floor")
         delta = max(abs(command.joints[i] - current[i]) for i in range(7))
         duration = max(MIN_DURATION, delta / JOINT_SPEED)
